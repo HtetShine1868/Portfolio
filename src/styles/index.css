@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+@import './hero.css';
+@import './sections.css';
+
+@theme {
+  --color-ink: #0b0c0d;
+  --color-coal: #121416;
+  --color-graphite: #1d2024;
+  --color-line: rgb(201 205 211 / 0.16);
+  --color-silver: #c9cdd3;
+  --color-bright: #f3f5f6;
+  --color-muted: #959ca6;
+  --color-lime: #c8ff3e;
+  --color-alert: #ff8a70;
+
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-code: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section-space: clamp(6rem, 14vw, 12rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-silver);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-bright);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 4px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+/* Oversized, wide display type: the portfolio's loudest voice. */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 820;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--color-bright);
+}
+
+/* Section titles: same family, a step quieter than the hero. */
+@utility title {
+  font-stretch: 112%;
+  font-weight: 760;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--color-bright);
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+/* Editorial reading voice. */
+@utility prose-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.55;
+  color: var(--color-silver);
+}
+
+@utility shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+  max-width: 100rem;
+  margin-inline: auto;
+}
+
+@utility section-space {
+  padding-block: var(--section-space);
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

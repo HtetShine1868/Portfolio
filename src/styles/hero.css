@@ -1,0 +1,263 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding-top: 5.5rem;
+  padding-bottom: 6.5rem;
+  overflow: hidden;
+}
+
+/* Faint horizontal strata that echo the plates of the sculpture. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: repeating-linear-gradient(to bottom, transparent 0 71px, rgb(201 205 211 / 0.055) 71px 72px);
+  mask-image: radial-gradient(ellipse 75% 70% at 75% 45%, black, transparent 75%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__content p,
+.hero__content h1,
+.hero__content a,
+.hero__content ul {
+  pointer-events: auto;
+}
+
+.hero__visual {
+  position: absolute;
+  z-index: -1;
+  top: 3.75rem;
+  right: -2%;
+  width: 62%;
+  height: 22svh;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 8% 4%;
+  background: radial-gradient(closest-side, rgb(200 255 62 / 0.14), rgb(120 140 165 / 0.07) 55%, transparent);
+}
+
+.hero__name {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: min(11.4vw, 6rem);
+}
+
+.hero__line {
+  display: block;
+  /* Keeps the width animation from re-laying out the rest of the page. */
+  contain: layout style;
+  white-space: nowrap;
+  animation: name-expand 1.35s var(--ease-out-expo) both;
+}
+
+.hero__line--second {
+  animation-delay: 0.13s;
+}
+
+@keyframes name-expand {
+  from {
+    font-stretch: 62%;
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+/* One pass of light across the surname, once, after the name settles. */
+.hero__sheen {
+  background: linear-gradient(105deg, var(--color-bright) 42%, var(--color-lime) 49%, #fff 52%, var(--color-bright) 60%) 100% 0 / 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 1.8s 1.15s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.hero__step {
+  animation: rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(0.25s + var(--step) * 0.11s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+.status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 99px;
+  background: var(--color-lime);
+  animation: status-ping 2.4s ease-out infinite;
+}
+
+/* Not named "ping": Tailwind ships keyframes with that name that fade the element out. */
+@keyframes status-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgb(200 255 62 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.65rem rgb(200 255 62 / 0);
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.scroll-cue:hover {
+  color: var(--color-bright);
+}
+
+.scroll-cue__track {
+  position: relative;
+  width: 3.5rem;
+  height: 1px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+
+.scroll-cue__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-lime);
+  animation: travel 2.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.scene-in {
+  animation: fade-in 1s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero__name {
+    font-size: 10vw;
+  }
+
+  .hero__visual {
+    height: 42svh;
+  }
+
+  .stack-css {
+    --plate: min(28vw, 19svh, 16rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    justify-content: center;
+    padding-block: 6rem 5rem;
+  }
+
+  /* Sized by width and height so short laptop screens keep the buttons visible. */
+  .hero__name {
+    font-size: min(9.2vw, 17svh);
+  }
+
+  .hero__visual {
+    top: 0;
+    right: -1%;
+    width: 52%;
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+/* ---------- CSS version of the sculpture ---------- */
+
+.stack-css {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+  --plate: min(25vw, 10.5svh, 16rem);
+}
+
+.stack-css__body {
+  position: relative;
+  width: var(--plate);
+  height: var(--plate);
+  transform-style: preserve-3d;
+  transform: rotateX(66deg) rotateY(-12deg) rotateZ(18deg);
+  animation: stack-float 9s ease-in-out infinite;
+}
+
+.stack-css__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 12%;
+  border: 1px solid rgb(235 240 245 / 0.75);
+  background: linear-gradient(135deg, #59616a 0%, #16191d 38%, #8d959f 62%, #1b1f23 100%);
+  box-shadow: 0 0 14px rgb(0 0 0 / 0.45);
+  transform: translateZ(calc(var(--z) * var(--plate) * 0.062)) rotate(var(--turn)) scale(var(--scale));
+}
+
+.stack-css__plate--signal {
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+  box-shadow: 0 0 36px rgb(200 255 62 / 0.55);
+}
+
+@keyframes stack-float {
+  0%,
+  100% {
+    transform: rotateX(66deg) rotateY(-12deg) rotateZ(12deg) translateZ(0);
+  }
+  50% {
+    transform: rotateX(62deg) rotateY(-8deg) rotateZ(34deg) translateZ(12px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stack-css {
+    --plate: min(20vw, 30svh, 20rem);
+  }
+}

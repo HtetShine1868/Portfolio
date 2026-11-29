@@ -1,0 +1,69 @@
+# Htet Aung Shine — portfolio
+
+React 19, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Three.js (React Three Fiber and Drei), Lenis, React Router.
+
+## Run it
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm test          # form validation, email sending, data integrity
+npm run build     # type check and production build into dist/
+npm run preview   # serve the production build
+```
+
+On Windows, run `npm test` from a path with an upper-case drive letter (`C:\...`). Vitest fails to start from `c:\...`.
+
+## Before you publish
+
+| Item | Where |
+|---|---|
+| Email, LinkedIn, CV link | `src/data/profile.ts` (put the CV in `public/`, set `cvUrl: '/cv.pdf'`) |
+| "Open to opportunities" status | `src/data/profile.ts`. Change it if it is not true |
+| About story and principles | `src/data/about.ts`. This is draft copy written from your project files |
+| Hackathon, team and role facts | `src/data/achievements.ts`. Confirm them, and confirm that your teams are happy to be mentioned |
+| Journey descriptions | `src/data/journey.ts` |
+| Lessons learned (empty for all four projects) | `lessons: []` in each file under `src/data/projects/` |
+| Live demo links | `demoUrl` in each project file |
+| Repository links | Check each repository is public and contains no committed secrets |
+| E-commerce screenshots | Add images to `public/work/ecommerce/`, then list them in `screenshots` in `ecommerce.ts` |
+| Mira AI: OCR, VirusTotal, URL analysis | Listed from your brief. The `mira-ai` code that was reviewed only shows the Gemini Vision pipeline, so that diagram node is marked "to be added" in `mira.ts` |
+| Contact form | See below |
+
+Empty values never turn into invented content. The site shows "Not added yet" or a placeholder.
+
+## Contact form (EmailJS)
+
+1. Create a service and a template at emailjs.com. The template uses `{{from_name}}`, `{{reply_to}}`, `{{subject}}` and `{{message}}`.
+2. Copy `.env.example` to `.env.local` and fill in the service ID, template ID and **public** key.
+3. In EmailJS, restrict allowed origins to your domain.
+4. Add the same three variables in your host's settings and redeploy.
+
+Never put a private key in a `VITE_` variable: everything with that prefix ships to the browser. Until the values exist, the form validates and then says that nothing was sent.
+
+## Deploy
+
+- **Vercel:** import the folder. `vercel.json` already handles deep links such as `/work/mira-ai`.
+- **Netlify:** build command `npm run build`, publish `dist/`. `public/_redirects` handles deep links.
+
+After you have a domain, add `og:image` and `og:url` tags to `index.html` so shared links get a preview.
+
+## How it is organised
+
+```
+src/
+  components/   layout, hero, three, about, skills, projects, journey, achievements, contact, ui
+  data/         all content, separate from the UI
+  hooks/        scrolling, media queries, active section
+  pages/        home, case study, not found
+  styles/       design tokens and section styles
+  types/  utils/
+```
+
+## Design notes
+
+- **The sculpture** is a twisted stack of 38 metal plates, one for each layer of a full stack. A lime plate travels through it like a request. Reflections are generated locally, so no HDR file is downloaded.
+- **Fallbacks:** screens under 1024 px, reduced-motion users and browsers without WebGL get the same shape drawn in CSS. three.js is not downloaded for them.
+- **Skills lines** record which case study uses a technology (`projectSkills` in `src/data/skills.ts`). They do not rate skill levels.
+- **GSAP was left out:** the one scroll sequence (the journey) works with a sticky container and Framer Motion.
+- **Accessibility:** keyboard navigation, skip link, visible focus, `prefers-reduced-motion` support.
