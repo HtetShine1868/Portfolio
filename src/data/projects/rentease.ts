@@ -3,7 +3,7 @@ import type { Project } from '@/types'
 /** Text from rentease.md. Booking features checked against the Laravel source. */
 export const rentease: Project = {
   slug: 'rentease',
-  number: '04',
+  number: '05',
   name: 'RentEase',
   category: 'Rental and service management',
   variant: 'roles',

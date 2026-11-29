@@ -12,7 +12,7 @@ const shot = (file: string, width: number, height: number, caption: string, alt:
 /** Text from skillhub.md. Framework names, limits and screens from the project report and source. */
 export const skillhub: Project = {
   slug: 'skillhub',
-  number: '03',
+  number: '04',
   name: 'SkillHub',
   category: 'Career exploration and personalized learning ecosystem',
   variant: 'screens',

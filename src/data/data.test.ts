@@ -9,9 +9,9 @@ import { projectSkills, skillCategories } from './skills'
 const skillNames = new Set(skillCategories.flatMap((category) => category.skills.map((skill) => skill.name)))
 
 describe('portfolio data', () => {
-  it('has four projects with unique slugs, in order', () => {
-    expect(projects.map((project) => project.number)).toEqual(['01', '02', '03', '04'])
-    expect(new Set(projects.map((project) => project.slug)).size).toBe(4)
+  it('has five projects with unique slugs, in order', () => {
+    expect(projects.map((project) => project.number)).toEqual(['01', '02', '03', '04', '05'])
+    expect(new Set(projects.map((project) => project.slug)).size).toBe(5)
   })
 
   it('points every screenshot at a file that exists', () => {

@@ -16,8 +16,10 @@ export const hackathons: Hackathon[] = [
     result: 'Global Nominee and Honorable Mention',
   },
   {
-    event: 'Cursor hackathon and others',
+    event: 'Cursor Hackathon, and others',
     result: 'Finalist',
+    detail: 'Built SaveBite at the Cursor Hackathon: AI food discovery that helps cut food waste.',
+    projectSlug: 'savebite',
   },
 ]
 

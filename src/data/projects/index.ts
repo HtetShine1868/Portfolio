@@ -2,9 +2,10 @@ import type { Project, ProjectSlug } from '@/types'
 import { ecommerce } from './ecommerce'
 import { mira } from './mira'
 import { rentease } from './rentease'
+import { savebite } from './savebite'
 import { skillhub } from './skillhub'
 
-export const projects: Project[] = [ecommerce, mira, skillhub, rentease]
+export const projects: Project[] = [ecommerce, mira, savebite, skillhub, rentease]
 
 export const findProject = (slug: string | undefined): Project | undefined =>
   projects.find((project) => project.slug === slug)

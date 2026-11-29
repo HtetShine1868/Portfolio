@@ -201,6 +201,64 @@
   transform: translateY(-4%);
 }
 
+/* Search: a sentence turned into a database query. */
+.visual--search {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgb(200 255 62 / 0.09), transparent 60%),
+    var(--color-coal);
+}
+
+.search__ask {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1.5rem auto;
+  padding: 0.75rem 1.1rem;
+  border-radius: 1.1rem 1.1rem 0.25rem 1.1rem;
+  background: var(--color-lime);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.visual--search ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visual--search li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 0 0.9rem 1.1rem;
+  border-left: 2px solid var(--color-line);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.visual--search li:last-child {
+  border-color: var(--color-lime);
+}
+
+.visual--search strong {
+  font-size: 1.05rem;
+  color: var(--color-bright);
+}
+
+.search__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search__chips span {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-silver);
+}
+
 /* Roles */
 .visual--roles {
   padding: clamp(0.75rem, 2.5vw, 2rem);

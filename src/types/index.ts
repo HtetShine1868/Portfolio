@@ -34,9 +34,9 @@ export interface SkillCategory {
   skills: Skill[]
 }
 
-export type ProjectSlug = 'ecommerce-platform' | 'mira-ai' | 'skillhub' | 'rentease'
+export type ProjectSlug = 'ecommerce-platform' | 'mira-ai' | 'savebite' | 'skillhub' | 'rentease'
 
-export type ShowcaseVariant = 'phones' | 'screens' | 'roles'
+export type ShowcaseVariant = 'phones' | 'screens' | 'roles' | 'search'
 
 export interface Detail {
   title: string

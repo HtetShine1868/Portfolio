@@ -84,6 +84,10 @@ export const projectSkills: Record<ProjectSlug, string[]> = {
     'HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS', 'Git', 'GitHub',
     'REST APIs', 'API Integration', 'Security', 'Gemini API', 'OCR', 'AI integration',
   ],
+  savebite: [
+    'HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Git', 'GitHub', 'Postman',
+    'REST APIs', 'JWT', 'OAuth2', 'API Integration', 'Security', 'Gemini API', 'AI integration',
+  ],
   skillhub: [
     'HTML', 'CSS', 'JavaScript', 'React', 'Java', 'Spring Boot', 'PostgreSQL', 'Git', 'GitHub',
     'REST APIs', 'JWT', 'OAuth2', 'API Integration', 'Security', 'Gemini API', 'AI integration',

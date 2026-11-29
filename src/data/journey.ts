@@ -10,12 +10,12 @@ export const journeyStages: JourneyStage[] = [
   {
     title: 'JavaScript',
     description: 'Pages started to respond. State, events and data entered the picture.',
-    projects: ['mira-ai', 'skillhub'],
+    projects: ['mira-ai', 'savebite', 'skillhub'],
   },
   {
     title: 'React',
     description: 'Interfaces as components, with routing and shared state across whole products.',
-    projects: ['ecommerce-platform', 'mira-ai', 'skillhub'],
+    projects: ['ecommerce-platform', 'mira-ai', 'savebite', 'skillhub'],
   },
   {
     title: 'Java & Spring Boot',
@@ -30,16 +30,16 @@ export const journeyStages: JourneyStage[] = [
   {
     title: 'Databases & REST APIs',
     description: 'Modelling data, designing endpoints and keeping both consistent under pressure.',
-    projects: ['ecommerce-platform', 'skillhub', 'rentease'],
+    projects: ['ecommerce-platform', 'savebite', 'skillhub', 'rentease'],
   },
   {
     title: 'Cloud deployment',
     description: 'Taking an app off the laptop: hosted front ends, hosted APIs and managed Postgres.',
-    projects: ['ecommerce-platform'],
+    projects: ['ecommerce-platform', 'savebite'],
   },
   {
     title: 'AI integration',
     description: 'Putting models behind real features: vision analysis, structured output and a study tutor.',
-    projects: ['mira-ai', 'skillhub'],
+    projects: ['mira-ai', 'savebite', 'skillhub'],
   },
 ]
