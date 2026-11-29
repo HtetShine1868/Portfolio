@@ -81,6 +81,12 @@ export function Navbar() {
             </ul>
           </nav>
 
+          {profile.cvUrl && (
+            <a href={profile.cvUrl} download className="hidden rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink lg:block">
+              CV
+            </a>
+          )}
+
           <button
             ref={toggleRef}
             type="button"

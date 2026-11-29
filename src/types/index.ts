@@ -98,6 +98,8 @@ export interface Project {
   tagline?: string
   /** One or two sentences for the home page and the top of the case study. */
   summary: string
+  /** The one fact worth remembering, shown on the home page. */
+  proof: string
   introduction: string[]
   problem: string
   problemPoints: Point[]

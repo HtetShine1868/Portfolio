@@ -14,6 +14,7 @@ export function ProjectText({ project }: { project: Project }) {
         <p className="mt-3 inline-block rounded-full bg-lime px-3 py-1 text-sm font-bold text-ink">{project.achievement}</p>
       )}
       <p className="mt-4 max-w-md text-silver">{project.summary}</p>
+      <p className="proof">{project.proof}</p>
       <TagList items={project.stack} className="mt-5" />
       <ButtonLink to={`/work/${project.slug}`} variant="outline" className="mt-7" aria-describedby={`work-${project.slug}`}>
         View case study

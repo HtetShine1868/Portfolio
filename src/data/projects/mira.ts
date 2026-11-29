@@ -12,6 +12,7 @@ export const mira: Project = {
   team: 'Team leader, Group B',
   summary:
     'An AI-powered security assistant that helps users analyze suspicious messages and links to recognize potential online threats.',
+  proof: 'Built by a team of eight that I led. Explains scams in Burmese and English.',
   introduction: [
     'Mira AI helps people identify suspicious messages, links and potential online threats, which is difficult without technical cybersecurity knowledge.',
     'It combines optical character recognition, AI image analysis, URL extraction and external threat intelligence, and answers in Burmese or English so security awareness reaches more people.',

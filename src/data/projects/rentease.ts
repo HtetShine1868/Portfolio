@@ -10,6 +10,7 @@ export const rentease: Project = {
   tagline: 'Role-based rental and service management platform.',
   team: 'Team leader, five-person university team',
   summary: 'A role-based rental and service management platform.',
+  proof: 'I led five people. Bookings are checked for overlaps before approval.',
   introduction: [
     'RentEase organizes rental activities and service provider workflows inside one web application.',
     'Instead of treating every user the same, it separates access and functionality by role, with structured permission management and clear boundaries between workflows.',

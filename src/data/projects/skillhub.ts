@@ -20,6 +20,7 @@ export const skillhub: Project = {
   team: 'University team project, Group 1',
   summary:
     'A platform that connects career discovery, personalized learning roadmaps, curated educational resources, and practical skill exchange.',
+  proof: 'Three roles in one platform, from career assessment to certificates.',
   introduction: [
     'SkillHub helps people discover suitable career directions, identify the skills they need to develop and find relevant learning opportunities.',
     'It connects three stages of personal development: career discovery, personalized learning and practical application.',

@@ -1,9 +1,9 @@
 import { ButtonLink } from '@/components/ui/Button'
-import { SectionLink } from '@/components/layout/SectionLink'
 import { profile } from '@/data/profile'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import type { SectionId } from '@/types'
 import type { CSSProperties, MouseEvent } from 'react'
+import { HeroHighlights } from './HeroHighlights'
 import { HeroVisual } from './HeroVisual'
 
 export function Hero() {
@@ -51,13 +51,15 @@ export function Hero() {
         <div className="hero__step mt-9 flex flex-wrap gap-3" style={{ '--step': 4 } as CSSProperties}>
           <ButtonLink to="/#work" down onClick={jump('work')}>Explore my work</ButtonLink>
           <ButtonLink to="/#contact" variant="outline" onClick={jump('contact')}>Let&rsquo;s connect</ButtonLink>
+          {profile.cvUrl && (
+            <a href={profile.cvUrl} download className="self-center px-2 font-semibold text-bright underline decoration-lime underline-offset-8">
+              Download CV
+            </a>
+          )}
         </div>
       </div>
 
-      <SectionLink to="about" className="scroll-cue" aria-label="Scroll to About">
-        <span className="scroll-cue__track" aria-hidden="true" />
-        Scroll
-      </SectionLink>
+      <HeroHighlights />
     </section>
   )
 }

@@ -19,6 +19,7 @@ On Windows, run `npm test` from a path with an upper-case drive letter (`C:\...`
 | Item | Where |
 |---|---|
 | Email, LinkedIn, CV link | `src/data/profile.ts` (put the CV in `public/`, set `cvUrl: '/cv.pdf'`). Each button appears once its value is set |
+| First-screen highlights | `heroHighlights` in `src/data/achievements.ts` |
 | "Open to opportunities" status | `src/data/profile.ts`. Change it if it is not true |
 | About story and principles | `src/data/about.ts`. This is draft copy written from your project files |
 | Hackathon and education facts | `src/data/achievements.ts`. Add years, project names or your degree if you want them shown, and confirm your teams are happy to be mentioned |

@@ -18,6 +18,7 @@ export const ecommerce: Project = {
   variant: 'screens',
   summary:
     'A full-stack e-commerce platform designed around secure shopping experiences, product discovery, reliable checkout, and administrative management.',
+  proof: 'Tested: two buyers for the last item made one order and one clean conflict.',
   introduction: [
     'A full-stack web application that provides a complete online shopping experience while addressing authentication security, inventory consistency, and reliable order processing.',
     'Customers discover products, manage shopping carts and place orders. Administrators manage products, inventory, orders and business operations.',

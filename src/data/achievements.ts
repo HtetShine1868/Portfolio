@@ -21,6 +21,14 @@ export const hackathons: Hackathon[] = [
   },
 ]
 
+/** Shown on the first screen. Keep each one short. */
+export const heroHighlights = [
+  { title: 'Second Prize', detail: 'UIT Innovation Hackathon 2026' },
+  { title: 'Global Nominee', detail: 'NASA hackathon, with Honorable Mention' },
+  { title: `${hackathonCount} hackathons`, detail: 'Finalist in Cursor and others' },
+  { title: 'UIT', detail: 'University of Information Technology' },
+]
+
 export const education: Education = {
   school: 'University of Information Technology',
   detail: 'Where SkillHub and RentEase were built as team projects. I led the five-person RentEase team.',
