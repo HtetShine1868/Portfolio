@@ -1,12 +1,21 @@
-import type { Project } from '@/types'
+import type { Project, Screenshot } from '@/types'
+
+const shot = (file: string, width: number, height: number, caption: string, alt: string): Screenshot => ({
+  src: `/work/ecommerce/${file}.webp`,
+  width,
+  height,
+  caption,
+  alt,
+  kind: 'screen',
+})
 
 /** Sourced from the project README and Spring Boot source. */
 export const ecommerce: Project = {
   slug: 'ecommerce-platform',
   number: '01',
   name: 'E-commerce Platform',
-  category: 'Full-stack commerce',
-  variant: 'code',
+  category: 'ShopNow, full-stack commerce',
+  variant: 'screens',
   summary:
     'A full-stack e-commerce platform designed around secure shopping experiences, product discovery, reliable checkout, and administrative management.',
   problem:
@@ -114,16 +123,17 @@ export const ecommerce: Project = {
     'A multi-item order with one unavailable item rolled back completely.',
     'With Redis stopped, product reads and admin writes kept working.',
   ],
-  screenshots: [],
+  screenshots: [
+    shot('landing', 1335, 596, 'Landing page', 'ShopNow landing page with photos of kitchen, kids and daily goods and a button to sign in'),
+    shot('admin-analytics', 1003, 592, 'Admin analytics: revenue, orders and top products', 'Admin dashboard with revenue cards, a revenue chart and top products'),
+    shot('shop-home', 1032, 593, 'Shop home with search, categories and recently viewed items', 'Signed-in shop home with product search, category buttons and a recently viewed product'),
+  ],
   lessons: [],
   limitations: [
     'Automated integration and concurrency tests are not written yet.',
     'Adding to the cart does not reserve inventory.',
     'Cancelled orders still count toward purchase-based recommendations.',
   ],
-  repositories: [
-    { label: 'Backend repository', url: 'https://github.com/HtetShine1868/ECOM' },
-    { label: 'Frontend repository', url: 'https://github.com/HtetShine1868/Ecommerce' },
-  ],
+  repositories: [{ label: 'Source code (front end and back end)', url: 'https://github.com/HtetShine1868/ECOM' }],
   demoUrl: '',
 }

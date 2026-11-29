@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { achievements } from './achievements'
+import { hackathons } from './achievements'
 import { journeyStages } from './journey'
 import { findProject, nextProject, projects } from './projects'
 import { projectSkills, skillCategories } from './skills'
@@ -29,7 +29,7 @@ describe('portfolio data', () => {
   it('only references real projects', () => {
     const references = [
       ...journeyStages.flatMap((stage) => stage.projects),
-      ...achievements.flatMap((item) => (item.projectSlug ? [item.projectSlug] : [])),
+      ...hackathons.flatMap((item) => (item.projectSlug ? [item.projectSlug] : [])),
     ]
     for (const slug of references) expect(findProject(slug), slug).toBeDefined()
   })

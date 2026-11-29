@@ -1,10 +1,10 @@
 import type { Screenshot } from '@/types'
 
-/** One large screen with supporting ones layered over its edges. */
+/** One large screen with a second one overlapping its corner. */
 export function ScreensVisual({ screenshots }: { screenshots: Screenshot[] }) {
   return (
     <div className="visual visual--screens">
-      {screenshots.slice(0, 4).map((shot, index) => (
+      {screenshots.slice(0, 2).map((shot, index) => (
         <img
           key={shot.src}
           src={shot.src}

@@ -37,7 +37,7 @@ export function Hero() {
         </h1>
 
         <div className="hero__step mt-7 grid gap-6 sm:grid-cols-[minmax(0,24rem)_auto] sm:items-end sm:gap-12 lg:mt-10" style={{ '--step': 3 } as CSSProperties}>
-          <p className="text-[clamp(1.35rem,2.1vw,2rem)] font-medium leading-tight text-bright">{profile.statement}</p>
+          <p className="text-[clamp(1.15rem,1.6vw,1.5rem)] font-medium leading-tight text-bright">{profile.statement}</p>
           <ul className="text-sm font-medium leading-7 text-muted">
             {profile.roles.map((role) => (
               <li key={role} className="flex items-center gap-3">

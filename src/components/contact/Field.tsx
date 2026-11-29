@@ -20,7 +20,7 @@ export function Field({ id, label, error, multiline, ...props }: Props) {
   return (
     <div className="field">
       <label htmlFor={id} className="text-sm font-semibold text-silver">{label}</label>
-      {multiline ? <textarea rows={4} {...props} {...shared} /> : <input {...props} {...shared} />}
+      {multiline ? <textarea rows={3} {...props} {...shared} /> : <input {...props} {...shared} />}
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-alert">{error}</p>
       )}

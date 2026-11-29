@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowDownToLine, Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { TechIcon } from '@/components/ui/TechIcon'
 import { profile } from '@/data/profile'
@@ -22,34 +22,24 @@ export function ContactLinks() {
   ]
 
   return (
-    <ul className="border-t border-ink/25">
-      {rows.map((row) => {
-        const inner = (
-          <>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-lime">{row.icon}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-lg font-bold leading-tight">{row.label}</span>
-              <span className="block truncate text-sm">{row.href ? row.value : 'Not added yet'}</span>
-            </span>
-            {row.href && <ArrowUpRight className="size-5 transition-transform duration-500 ease-out-expo group-hover:rotate-45" aria-hidden="true" />}
-          </>
-        )
-        return (
-          <li key={row.label} className="border-b border-ink/25">
-            {row.href ? (
-              <a
-                href={row.href}
-                className="group flex items-center gap-4 py-4 transition-[padding] duration-500 ease-out-expo hover:pl-3"
-                {...(row.download ? { download: true } : row.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-              >
-                {inner}
-              </a>
-            ) : (
-              <div className="flex items-center gap-4 py-4">{inner}</div>
-            )}
+    <ul className="mt-6 flex flex-wrap gap-3">
+      {rows
+        .filter((row) => row.href)
+        .map((row) => (
+          <li key={row.label} className="max-w-full">
+            <a
+              href={row.href}
+              className="contact-link"
+              {...(row.download ? { download: true } : row.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-lime">{row.icon}</span>
+              <span className="min-w-0">
+                <span className="block font-bold leading-tight">{row.label}</span>
+                <span className="block truncate text-sm">{row.value}</span>
+              </span>
+            </a>
           </li>
-        )
-      })}
+        ))}
     </ul>
   )
 }

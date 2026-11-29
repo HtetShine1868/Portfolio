@@ -57,7 +57,7 @@ export function MobileMenu({ open, active, onClose, onNavigate }: MobileMenuProp
                     to={item.id}
                     onClick={onNavigate}
                     aria-current={active === item.id ? 'location' : undefined}
-                    className={`display block py-3 text-[clamp(1.9rem,10vw,3.5rem)] ${active === item.id ? '!text-lime' : ''}`}
+                    className={`display block py-3 text-[clamp(1.5rem,7vw,2.25rem)] ${active === item.id ? '!text-lime' : ''}`}
                   >
                     {item.label}
                   </SectionLink>

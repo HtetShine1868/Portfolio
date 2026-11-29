@@ -18,19 +18,18 @@ On Windows, run `npm test` from a path with an upper-case drive letter (`C:\...`
 
 | Item | Where |
 |---|---|
-| Email, LinkedIn, CV link | `src/data/profile.ts` (put the CV in `public/`, set `cvUrl: '/cv.pdf'`) |
+| Email, LinkedIn, CV link | `src/data/profile.ts` (put the CV in `public/`, set `cvUrl: '/cv.pdf'`). Each button appears once its value is set |
 | "Open to opportunities" status | `src/data/profile.ts`. Change it if it is not true |
 | About story and principles | `src/data/about.ts`. This is draft copy written from your project files |
-| Hackathon, team and role facts | `src/data/achievements.ts`. Confirm them, and confirm that your teams are happy to be mentioned |
+| Hackathon and education facts | `src/data/achievements.ts`. Add years, project names or your degree if you want them shown, and confirm your teams are happy to be mentioned |
 | Journey descriptions | `src/data/journey.ts` |
 | Lessons learned (empty for all four projects) | `lessons: []` in each file under `src/data/projects/` |
 | Live demo links | `demoUrl` in each project file |
 | Repository links | Check each repository is public and contains no committed secrets |
-| E-commerce screenshots | Add images to `public/work/ecommerce/`, then list them in `screenshots` in `ecommerce.ts` |
 | Mira AI: OCR, VirusTotal, URL analysis | Listed from your brief. The `mira-ai` code that was reviewed only shows the Gemini Vision pipeline, so that diagram node is marked "to be added" in `mira.ts` |
 | Contact form | See below |
 
-Empty values never turn into invented content. The site shows "Not added yet" or a placeholder.
+Empty values never turn into invented content. Missing contact links are hidden, and empty case-study chapters show a placeholder.
 
 ## Contact form (EmailJS)
 
@@ -64,6 +63,6 @@ src/
 
 - **The sculpture** is a twisted stack of 38 metal plates, one for each layer of a full stack. A lime plate travels through it like a request. Reflections are generated locally, so no HDR file is downloaded.
 - **Fallbacks:** screens under 1024 px, reduced-motion users and browsers without WebGL get the same shape drawn in CSS. three.js is not downloaded for them.
-- **Skills lines** record which case study uses a technology (`projectSkills` in `src/data/skills.ts`). They do not rate skill levels.
-- **GSAP was left out:** the one scroll sequence (the journey) works with a sticky container and Framer Motion.
+- **Skill highlighting** shows which case study uses a technology (`projectSkills` in `src/data/skills.ts`). It does not rate skill levels.
+- **GSAP was left out:** nothing on the site needs it.
 - **Accessibility:** keyboard navigation, skip link, visible focus, `prefers-reduced-motion` support.

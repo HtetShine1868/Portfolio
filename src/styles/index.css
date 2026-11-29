@@ -22,7 +22,7 @@
 
 :root {
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
-  --section-space: clamp(6rem, 14vw, 12rem);
+  --section-space: clamp(4.5rem, 8vw, 7rem);
 }
 
 @layer base {
@@ -37,7 +37,7 @@
     background: var(--color-ink);
     color: var(--color-silver);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -88,16 +88,16 @@
 @utility title {
   font-stretch: 112%;
   font-weight: 760;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--color-bright);
-  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
 }
 
 /* Editorial reading voice. */
 @utility prose-serif {
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
   color: var(--color-silver);
 }

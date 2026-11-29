@@ -36,7 +36,7 @@ export interface SkillCategory {
 
 export type ProjectSlug = 'ecommerce-platform' | 'mira-ai' | 'skillhub' | 'rentease'
 
-export type ShowcaseVariant = 'code' | 'phones' | 'screens' | 'roles'
+export type ShowcaseVariant = 'phones' | 'screens' | 'roles'
 
 export interface Detail {
   title: string
@@ -100,12 +100,16 @@ export interface Project {
   demoUrl: string
 }
 
-export interface Achievement {
-  title: string
-  context: string
-  description: string
+export interface Hackathon {
+  event: string
+  result: string
+  detail?: string
   projectSlug?: ProjectSlug
-  mark?: { value: string; label: string }
+}
+
+export interface Education {
+  school: string
+  detail: string
 }
 
 export interface JourneyStage {

@@ -78,7 +78,7 @@ export function ContactForm() {
           {status === 'sending' ? 'Sending message' : 'Send message'}
         </Button>
       </div>
-      <p role="status" className={`min-h-6 text-sm font-medium ${status === 'sent' ? 'text-lime' : 'text-alert'}`}>
+      <p role="status" className={`min-h-5 text-sm font-medium ${status === 'sent' ? 'text-lime' : 'text-alert'}`}>
         {messages[status]}
       </p>
     </form>

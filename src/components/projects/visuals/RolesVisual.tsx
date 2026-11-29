@@ -11,8 +11,8 @@ export function RolesVisual() {
   return (
     <div className="visual visual--roles">
       <ul>
-        {roles.map((role, index) => (
-          <li key={role.name} style={{ marginLeft: `${index * 6}%` }}>
+        {roles.map((role) => (
+          <li key={role.name}>
             <strong>{role.name}</strong>
             <span>{role.does}</span>
           </li>

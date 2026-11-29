@@ -1,37 +1,38 @@
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { projects } from '@/data/projects'
 import type { ProjectSlug } from '@/types'
 
-interface ProjectIndexProps {
+interface ProjectFilterProps {
   message: string
-  isLit: (slug: ProjectSlug) => boolean
   hasFocus: boolean
+  pinned: ProjectSlug | null
+  isLit: (slug: ProjectSlug) => boolean
   onPreview: (slug: ProjectSlug | null) => void
+  onPin: (slug: ProjectSlug) => void
 }
 
-export function ProjectIndex({ message, isLit, hasFocus, onPreview }: ProjectIndexProps) {
+export function ProjectFilter({ message, hasFocus, pinned, isLit, onPreview, onPin }: ProjectFilterProps) {
   return (
-    <aside className="project-index" aria-label="Where each technology is used">
-      <p className="min-h-12 text-sm text-silver" role="status">{message}</p>
-      <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-3">
+    <div className="mt-8">
+      <ul className="flex flex-wrap gap-2.5" aria-label="Highlight the stack of a project">
         {projects.map((project) => (
           <li key={project.slug}>
-            <Link
-              to={`/work/${project.slug}`}
+            <button
+              type="button"
               data-project={project.slug}
+              aria-pressed={pinned === project.slug}
               className={`node ${isLit(project.slug) ? 'node--lit' : hasFocus ? 'node--dim' : ''}`}
+              onClick={() => onPin(project.slug)}
               onPointerEnter={(event) => event.pointerType === 'mouse' && onPreview(project.slug)}
               onPointerLeave={() => onPreview(null)}
               onFocus={() => onPreview(project.slug)}
               onBlur={() => onPreview(null)}
             >
-              <span>{project.name}</span>
-              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-            </Link>
+              {project.name}
+            </button>
           </li>
         ))}
       </ul>
-    </aside>
+      <p className="mt-4 min-h-12 text-sm text-muted sm:min-h-6" role="status">{message}</p>
+    </div>
   )
 }

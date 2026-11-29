@@ -6,12 +6,11 @@ export function Work() {
   return (
     <section id="work" className="section-space work" aria-labelledby="work-title" tabIndex={-1}>
       <div className="shell">
-        <header className="grid gap-6 lg:grid-cols-12">
-          <RevealLines id="work-title" className="work-title display lg:col-span-12" lines={['Selected', 'work']} />
-          {/* Tucked beside the shorter second line of the heading. */}
-          <p className="prose-serif italic lg:col-span-4 lg:col-start-9 lg:-mt-16 lg:self-start">Turning ideas into working systems.</p>
+        <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <RevealLines id="work-title" className="title" lines={['Selected work']} />
+          <p className="prose-serif italic">Turning ideas into working systems.</p>
         </header>
-        <div className="mt-20 space-y-32 lg:mt-32 lg:space-y-52">
+        <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
           {projects.map((project) => (
             <Showcase key={project.slug} project={project} />
           ))}

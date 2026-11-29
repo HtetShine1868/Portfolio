@@ -7,10 +7,7 @@ import type { Detail } from '@/types'
 export const about = {
   headline: ['Curious by nature.', 'Built through code.'],
   lead: 'I study computing at the University of Information Technology, and I learn most by building whole systems: the screen a person touches, the API behind it, and the database that has to stay correct.',
-  story: [
-    'My projects so far include a storefront with a transaction-safe checkout, an AI safety companion that explains scams in Burmese and English, a career-guided learning platform and a rental and services marketplace. Several were built in teams.',
-    'My interests sit where those meet: back-end engineering, interfaces that feel considered, and AI used for something a person can actually understand.',
-  ],
+  story: 'My interests sit where those meet: back-end engineering, interfaces that feel considered, and AI used for something a person can actually understand.',
   keywords: ['Engineering', 'Creativity', 'Problem solving', 'Artificial intelligence', 'Innovation'],
   /** How I approach problems. Each one is visible in the linked work. */
   principles: [
