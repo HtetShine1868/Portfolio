@@ -21,6 +21,7 @@ export function CaseHero({ project }: { project: Project }) {
           {project.category}
         </p>
         <h1 className="case-title display">{project.name}</h1>
+        {project.tagline && <p className="prose-serif mt-3 italic">{project.tagline}</p>}
         <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
           {facts.map(([term, value]) => (
             <div key={term}>

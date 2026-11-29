@@ -43,6 +43,23 @@ export interface Detail {
   detail: string
 }
 
+/** A plain bullet, or one with its own heading. */
+export type Point = string | Detail
+
+export interface FeatureGroup {
+  title: string
+  items: string[]
+}
+
+export interface Challenge extends Detail {
+  approach: string
+}
+
+export interface Lessons {
+  takeaway: string
+  learned: string[]
+}
+
 export interface ArchitectureTier {
   title: string
   nodes: Array<{ name: string; note?: string; pending?: boolean }>
@@ -78,23 +95,27 @@ export interface Project {
   name: string
   category: string
   variant: ShowcaseVariant
+  tagline?: string
+  /** One or two sentences for the home page and the top of the case study. */
   summary: string
+  introduction: string[]
   problem: string
+  problemPoints: Point[]
   solution: string
+  solutionPoints: Point[]
   stack: string[]
-  features: string[]
+  features: FeatureGroup[]
   highlights?: string[]
   achievement?: string
   team?: string
   architecture: Architecture
   technologies: Array<{ group: string; items: string[] }>
-  challenges: Detail[]
+  challenges: Challenge[]
   decisions: Detail[]
   /** Evidence from testing, only when it is documented. */
   verification?: string[]
   screenshots: Screenshot[]
-  /** Empty means the author has not written them yet. */
-  lessons: string[]
+  lessons: Lessons
   limitations: string[]
   repositories: ExternalLink[]
   demoUrl: string

@@ -23,13 +23,16 @@ On Windows, run `npm test` from a path with an upper-case drive letter (`C:\...`
 | About story and principles | `src/data/about.ts`. This is draft copy written from your project files |
 | Hackathon and education facts | `src/data/achievements.ts`. Add years, project names or your degree if you want them shown, and confirm your teams are happy to be mentioned |
 | Journey descriptions | `src/data/journey.ts` |
-| Lessons learned (empty for all four projects) | `lessons: []` in each file under `src/data/projects/` |
 | Live demo links | `demoUrl` in each project file |
+| Mira AI: text input, VirusTotal, URL extraction | Described in `mira.md`. The local `mira-ai` code that was checked accepts images only and has no VirusTotal call |
+| SkillHub: roadmap phases | Described in `skillhub.md`. No "phase" appears in the local SkillHub code that was checked |
+| RentEase role count | `rentease.md` says four roles and lists five. The site lists five |
 | Repository links | Check each repository is public and contains no committed secrets |
-| Mira AI: OCR, VirusTotal, URL analysis | Listed from your brief. The `mira-ai` code that was reviewed only shows the Gemini Vision pipeline, so that diagram node is marked "to be added" in `mira.ts` |
 | Contact form | See below |
 
-Empty values never turn into invented content. Missing contact links are hidden, and empty case-study chapters show a placeholder.
+Case study text lives in `src/data/projects/`. It was written from `ecommerce.md`, `mira.md`, `skillhub.md` and `rentease.md`; editing those notes does not change the site.
+
+Empty values never turn into invented content. Missing contact links are hidden, and a project without screenshots shows a placeholder.
 
 ## Contact form (EmailJS)
 
