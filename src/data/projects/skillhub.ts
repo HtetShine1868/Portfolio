@@ -16,6 +16,7 @@ export const skillhub: Project = {
   name: 'SkillHub',
   category: 'Career exploration and personalized learning ecosystem',
   variant: 'screens',
+  accent: '#60a5fa',
   tagline: 'Discover your path. Learn your way. Put skills into action.',
   team: 'University team project, Group 1',
   summary:

@@ -7,6 +7,7 @@ export const mira: Project = {
   name: 'Mira AI',
   category: 'AI security assistant',
   variant: 'phones',
+  accent: '#a78bfa',
   tagline: 'AI-powered online threat detection assistant.',
   achievement: 'Second Prize',
   team: 'Team leader, Group B',

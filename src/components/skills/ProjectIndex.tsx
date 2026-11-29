@@ -1,38 +1,37 @@
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { projects } from '@/data/projects'
 import type { ProjectSlug } from '@/types'
 
-interface ProjectFilterProps {
+interface ProjectIndexProps {
   message: string
-  hasFocus: boolean
-  pinned: ProjectSlug | null
   isLit: (slug: ProjectSlug) => boolean
+  hasFocus: boolean
   onPreview: (slug: ProjectSlug | null) => void
-  onPin: (slug: ProjectSlug) => void
 }
 
-export function ProjectFilter({ message, hasFocus, pinned, isLit, onPreview, onPin }: ProjectFilterProps) {
+export function ProjectIndex({ message, isLit, hasFocus, onPreview }: ProjectIndexProps) {
   return (
-    <div className="mt-8">
-      <ul className="flex flex-wrap gap-2.5" aria-label="Highlight the stack of a project">
+    <aside className="project-index" aria-label="Where each technology is used">
+      <p className="min-h-12 text-sm text-silver" role="status">{message}</p>
+      <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-3">
         {projects.map((project) => (
           <li key={project.slug}>
-            <button
-              type="button"
+            <Link
+              to={`/work/${project.slug}`}
               data-project={project.slug}
-              aria-pressed={pinned === project.slug}
               className={`node ${isLit(project.slug) ? 'node--lit' : hasFocus ? 'node--dim' : ''}`}
-              onClick={() => onPin(project.slug)}
               onPointerEnter={(event) => event.pointerType === 'mouse' && onPreview(project.slug)}
               onPointerLeave={() => onPreview(null)}
               onFocus={() => onPreview(project.slug)}
               onBlur={() => onPreview(null)}
             >
-              {project.name}
-            </button>
+              <span>{project.name}</span>
+              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-4 min-h-12 text-sm text-muted sm:min-h-6" role="status">{message}</p>
-    </div>
+    </aside>
   )
 }

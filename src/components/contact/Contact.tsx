@@ -10,7 +10,7 @@ export function Contact() {
         <div className="contact__card">
           <div className="flex flex-col">
             <RevealLines id="contact-title" className="contact-title" lines={['Have an idea?', 'Let’s build something.']} />
-            <p className="mt-4 max-w-sm font-medium">
+            <p className="mt-4 max-w-sm text-silver">
               A role, a collaboration or a problem that needs building. Tell me about it.
             </p>
             <ContactLinks />

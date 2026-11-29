@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './hero.css';
 @import './sections.css';
+@import './work.css';
 
 @theme {
   --color-ink: #0b0c0d;
@@ -9,7 +10,7 @@
   --color-line: rgb(201 205 211 / 0.16);
   --color-silver: #c9cdd3;
   --color-bright: #f3f5f6;
-  --color-muted: #959ca6;
+  --color-muted: #a8afb9;
   --color-lime: #c8ff3e;
   --color-alert: #ff8a70;
 

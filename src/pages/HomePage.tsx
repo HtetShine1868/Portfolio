@@ -2,7 +2,6 @@ import { startTransition, useEffect, useState } from 'react'
 import { About } from '@/components/about/About'
 import { Achievements } from '@/components/achievements/Achievements'
 import { Contact } from '@/components/contact/Contact'
-import { CheckoutDemo } from '@/components/demo/CheckoutDemo'
 import { Hero } from '@/components/hero/Hero'
 import { Journey } from '@/components/journey/Journey'
 import { Work } from '@/components/projects/Work'
@@ -33,7 +32,6 @@ export function HomePage() {
         <>
           <About />
           <Work />
-          <CheckoutDemo />
           <Skills />
           <Journey />
           <Achievements />

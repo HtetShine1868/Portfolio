@@ -7,6 +7,7 @@ export const rentease: Project = {
   name: 'RentEase',
   category: 'Rental and service management',
   variant: 'roles',
+  accent: '#fbbf24',
   tagline: 'Role-based rental and service management platform.',
   team: 'Team leader, five-person university team',
   summary: 'A role-based rental and service management platform.',

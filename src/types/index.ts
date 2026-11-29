@@ -95,6 +95,8 @@ export interface Project {
   name: string
   category: string
   variant: ShowcaseVariant
+  /** The colour that identifies this project. */
+  accent: string
   tagline?: string
   /** One or two sentences for the home page and the top of the case study. */
   summary: string

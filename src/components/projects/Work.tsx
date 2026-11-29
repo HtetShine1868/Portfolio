@@ -1,8 +1,12 @@
+import type { CSSProperties } from 'react'
 import { RevealLines } from '@/components/ui/RevealLines'
 import { projects } from '@/data/projects'
-import { Showcase } from './Showcase'
+import { useSmoothScroll } from '@/hooks/useSmoothScroll'
+import { Showcase, slotId } from './Showcase'
 
 export function Work() {
+  const { scrollTo } = useSmoothScroll()
+
   return (
     <section id="work" className="section-space work" aria-labelledby="work-title" tabIndex={-1}>
       <div className="shell">
@@ -10,9 +14,17 @@ export function Work() {
           <RevealLines id="work-title" className="title" lines={['Selected work']} />
           <p className="prose-serif italic">Turning ideas into working systems.</p>
         </header>
-        <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
+        <ul className="jump" aria-label="Jump to a project">
           {projects.map((project) => (
-            <Showcase key={project.slug} project={project} />
+            <li key={project.slug} style={{ '--accent': project.accent } as CSSProperties}>
+              <button type="button" onClick={() => scrollTo(slotId(project.slug))}>{project.name}</button>
+            </li>
+          ))}
+        </ul>
+        {/* The cards share one parent, so each can stick while the next slides over it. */}
+        <div className="mt-10">
+          {projects.map((project, index) => (
+            <Showcase key={project.slug} project={project} index={index} />
           ))}
         </div>
       </div>

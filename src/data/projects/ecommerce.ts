@@ -16,6 +16,7 @@ export const ecommerce: Project = {
   name: 'E-commerce Platform',
   category: 'ShopNow, full-stack commerce',
   variant: 'screens',
+  accent: '#ff7a59',
   summary:
     'A full-stack e-commerce platform designed around secure shopping experiences, product discovery, reliable checkout, and administrative management.',
   proof: 'Tested: two buyers for the last item made one order and one clean conflict.',

@@ -7,6 +7,7 @@ export const savebite: Project = {
   name: 'SaveBite',
   category: 'AI food discovery',
   variant: 'search',
+  accent: '#4ade80',
   tagline: 'Save food. Save money. Reduce waste.',
   achievement: 'Cursor Hackathon finalist',
   summary:

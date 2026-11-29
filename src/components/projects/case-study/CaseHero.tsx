@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { SectionLink } from '@/components/layout/SectionLink'
 import type { Project } from '@/types'
 import { ProjectVisual } from '../visuals/ProjectVisual'
@@ -30,8 +31,7 @@ export function CaseHero({ project }: { project: Project }) {
             </div>
           ))}
         </dl>
-        {/* Decorative here: the same imagery is described in the screens chapter. */}
-        <div className={`case-visual case-visual--${project.variant}`} aria-hidden="true">
+        <div className={`case-visual case-visual--${project.variant}`} style={{ '--accent': project.accent } as CSSProperties}>
           <ProjectVisual project={project} />
         </div>
       </div>
